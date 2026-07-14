@@ -1,0 +1,62 @@
+[
+    {
+        "question": "Какой процесс деплоя в продакшен?",
+        "ground_truth": "Релиз происходит по вторникам и четвергам с 10:00 до 16:00. Нужно создать PR из develop в main, получить одобрение минимум двух senior-разработчиков. Деплой через ArgoCD с мониторингом в Grafana. При ошибках — автоматический откат через Helm rollback."
+    },
+    {
+        "question": "Какие статусы заказа существуют в системе?",
+        "ground_truth": "Статусы заказа: NEW → PROCESSING → CONFIRMED → SHIPPING → DELIVERED → CANCELLED. Управлением занимается Order Service на C# ASP.NET Core 8."
+    },
+    {
+        "question": "Что делать при P0 инциденте?",
+        "ground_truth": "Немедленно сообщить в Slack #incidents с тегом @oncall, позвонить тимлиду, начать устранение немедленно. Деплой разрешён в любое время суток. Каждые 30 минут публиковать статус-апдейт в канале #incidents."
+    },
+    {
+        "question": "Какие правила для Python кода?",
+        "ground_truth": "Следуем PEP 8, форматирование через black, сортировка импортов через isort, максимальная длина строки 100 символов. Все публичные функции должны иметь type hints. Докстринги в формате Google style."
+    },
+    {
+        "question": "Как новому сотруднику настроить рабочее окружение?",
+        "ground_truth": "Установить IDE (PyCharm Professional или Rider), клонировать репозиторий git clone git@github.com:techflow/main.git, установить Docker Desktop, настроить kubectl, установить VPN. Выполнить docker-compose up, применить миграции python manage.py migrate, загрузить тестовые данные python manage.py seed."
+    },
+    {
+        "question": "Как проектировать API в компании?",
+        "ground_truth": "RESTful подход, JSON формат, аутентификация через Bearer токен, версионирование через URL /api/v1/. Ошибки в формате RFC 7807 Problem Details. Пагинация с параметрами page и page_size. Rate limiting 100 запросов в минуту."
+    },
+    {
+        "question": "Какая архитектура у системы TechFlow?",
+        "ground_truth": "Микросервисная архитектура с RabbitMQ. Сервисы: Auth Service (FastAPI, PostgreSQL), Order Service (C# ASP.NET Core 8), Payment Service (Stripe/PayPal), Notification Service (SendGrid/Twilio/Firebase). Базы: PostgreSQL 16, Redis 7, MongoDB 7."
+    },
+    {
+        "question": "Какой формат коммитов принят в компании?",
+        "ground_truth": "Conventional Commits: feat: для новых функций, fix: для исправлений. Примеры: feat: добавлен новый эндпоинт, fix: исправлена ошибка авторизации."
+    },
+    {
+        "question": "Что делать при P1 инциденте?",
+        "ground_truth": "Сообщить в #incidents, начать диагностику в течение 15 минут. Деплой фикса разрешён вне стандартного окна. Статус-апдейт каждый час."
+    },
+    {
+        "question": "Какие базы данных используются в проекте?",
+        "ground_truth": "PostgreSQL 16 для транзакционных данных, Redis 7 для кэширования, MongoDB 7 для логирования и аналитики."
+    },
+    {
+        "question": "Какой брокер сообщений используется и зачем?",
+        "ground_truth": "RabbitMQ 3.13 для асинхронного взаимодействия между сервисами. Основные обменники: order.events, payment.events, notification.events."
+    },
+    {
+        "question": "Можно ли деплоить в пятницу вечером?",
+        "ground_truth": "Деплой по пятницам строго запрещён после 18:00. Исключение — P0 инциденты после одобрения тимлида."
+    },
+    {
+        "question": "Кто такой тимлид и как с ним связаться?",
+        "ground_truth": "Тимлид команды: @alexey.techlead в Slack, телефон +7-XXX-XXX-XX-XX."
+    },
+    {
+        "question": "Как обрабатывать ошибки в API?",
+        "ground_truth": "Формат RFC 7807 Problem Details. Коды: 400 невалидный запрос, 401 не авторизован, 403 недостаточно прав, 404 не найдено, 422 ошибка валидации, 429 слишком много запросов, 500 внутренняя ошибка."
+    },
+    {
+        "question": "Что нужно сделать в первый рабочий день?",
+        "ground_truth": "Добавить своё имя в CONTRIBUTORS.md, создать Pull Request. PR должен быть одобрен минимум одним коллегой."
+    }
+]
