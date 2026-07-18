@@ -5,6 +5,7 @@ from typing import List, Optional
 from langchain_core.tools import tool
 
 from src.retrieval.retriever import DocumentRetriever
+from src.agent.mcp_tools import MCP_TOOLS
 from src.utils.logger import logger
 
 # Создаём retriever один раз при импорте модуля
@@ -117,4 +118,4 @@ ALL_TOOLS = [
     search_documentation,
     list_documentation_sources,
     search_in_specific_document,
-]
+] + MCP_TOOLS
